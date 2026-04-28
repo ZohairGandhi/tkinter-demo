@@ -2,5 +2,5 @@ from group import Group
 
 
 class Stadium:
-    def __init__(self, stadium_group: Group) -> None:
-        self.group = stadium_group
+    def __init__(self, seat_groups: list[Group]) -> None:
+        self.seat_groups = seat_groups
