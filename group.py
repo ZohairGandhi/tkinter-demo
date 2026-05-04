@@ -4,7 +4,18 @@ class Group:
         self.price = price
         self.capacity = capacity
         self.left = capacity
+        self.observers = []
 
     def sell(self, amt: int) -> bool:
-        self.left = self.left - amt if amt <= self.left else self.left
-        return amt <= self.left
+        if amt <= self.left:
+            self.left = self.left - amt
+            self.notify()
+            return True
+        return False
+
+    def subscribe(self, callback) -> None:
+        self.observers.append(callback)
+
+    def notify(self) -> None:
+        for observer in self.observers:
+            observer()
